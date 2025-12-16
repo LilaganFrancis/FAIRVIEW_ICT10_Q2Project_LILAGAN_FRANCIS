@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Clubs - OBMC</title>
+
+    <link rel="stylesheet" href="https://pyscript.net/releases/2025.7.3/core.css" />
+    <script type="module" src="https://pyscript.net/releases/2025.7.3/core.js"></script>
+
+    <style>
+        /* Navigation Styles */
+        .navbar {
+            background-color: #063e2a;
+            overflow: hidden;
+        }
+        .navbar a {
+            float: left;
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+        .navbar a:hover {
+            background-color: #0b422b;
+        }
+        .navbar a.active {
+            background-color: #0a8a52;
+        }
+        
+        /* Club Info Styles */
+        body {
+            margin: 30px;
+            background-color: #071f13;
+            color: #e7f5ea;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background-color: #072a1a;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+            border: 2px solid #0a8a52;
+        }
+        h2 {
+            text-align: center;
+            background-color: #0a8a52;
+            color: white;
+            border-radius: 8px;
+            padding: 10px;
+        }
+        label {
+            font-weight: bold;
+            color: #e7f5ea;
+        }
+        select {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0 12px 0;
+            border: 1px solid #0a8a52;
+            border-radius: 6px;
+            background-color: #042a1f;
+            color: #e7f5ea;
+        }
+        button {
+            width: 100%;
+            background-color: #0a8a52;
+            color: white;
+            font-weight: bold;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0a6f45;
+        }
+        #clubDisplay {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            background-color: #042a1d;
+            border: 1px solid #0a8a52;
+            display: none;
+            color: #e7f5ea;
+        }
+        .club-info {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation Menu -->
+    <div class="navbar">
+        <a href="index.html">Home</a>
+        <a href="gwa_calculator.html">GWA Calculator</a>
+        <a href="club_info.html" class="active">School Clubs</a>
+    </div>
+
+    <!-- Club Information System -->
+    <div class="container">
+        <h2>OBMC School Club Information</h2>
+        <p style="text-align: center; color: #666;">Operation Brotherhood Montessori Center</p>
+
+        <label for="clubSelect">Select a Club:</label>
+        <select id="clubSelect">
+            <option value="">-- Choose a Club --</option>
+            <option value="marching_band">Marching Band</option>
+            <option value="glee_club">Glee Club</option>
+            <option value="dance_club">Dance Club</option>
+            <option value="math_club">Math Club</option>
+            <option value="science_club">Science Club</option>
+            <option value="communications_arts">Communications Arts Club</option>
+            <option value="cocc">COCC (Cadet Officer Candidate Course)</option>
+            <option value="social_science">Social Science Club</option>
+            <option value="volleyball_varsity">Volleyball Varsity</option>
+            <option value="basketball_varsity">Basketball Varsity</option>
+        </select>
+
+        <button py-click="display_club_info">Show Club Information</button>
+
+        <div id="clubDisplay"></div>
+    </div>
+
+    <py-script src="main.py"></py-script>
+    
+</body>
+</html>
